@@ -1,0 +1,59 @@
+name: Deploy CloudTask AI SaaS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-west-2
+
+      - name: Build Docker Image
+        run: |
+          echo "Building Docker image..."
+          docker build -t cloudtask-ai-saas .
+          echo "Docker image built successfully!"
+          docker images
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Push Image to ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: cloudtask-ai-saas
+          IMAGE_TAG: latest
+        run: |
+          aws ecr create-repository --repository-name $ECR_REPOSITORY || true
+          docker tag cloudtask-ai-saas:latest $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      - name: Deploy to Kubernetes (kind) for testing
+        run: |
+          echo "Setting up local Kubernetes cluster for validation..."
+          curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.20.0/kind-linux-amd64
+          chmod +x ./kind
+          sudo mv ./kind /usr/local/bin/kind
+          kind create cluster --name cloudtask-cluster
+          
+          echo "Creating Kubernetes deployment..."
+          kubectl create deployment cloudtask --image=cloudtask-ai-saas:latest
+          kubectl expose deployment cloudtask --port=8000 --target-port=8000
+          
+          sleep 15
+          kubectl get pods
+          kubectl get services
+          echo "Kubernetes deployed successfully!"
