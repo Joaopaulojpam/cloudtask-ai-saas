@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, File, UploadFile, Depends
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from .db.database import engine, Base
 from .api import routes_tasks
 
@@ -23,3 +24,17 @@ def read_root():
 
 # Include tasks router
 app.include_router(routes_tasks.router, tags=["Tasks"])
+
+# --- Novas rotas (Login e Upload) ---
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+
+@app.post("/login", tags=["Auth"])
+def login(form_data: OAuth2PasswordRequestForm = Depends()):
+    # Simulação de login para requisitos da faculdade
+    return {"access_token": form_data.username + "_token", "token_type": "bearer"}
+
+@app.post("/upload", tags=["Files"])
+def upload_file(file: UploadFile = File(...)):
+    # Simulação de upload de arquivos
+    return {"filename": file.filename, "status": "Upload de arquivo realizado com sucesso!"}
