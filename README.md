@@ -1,16 +1,9 @@
-<!-- Área do Banner -->
-<div align="center" style="background-color: white; max-width: 70%;">
-  <img alt="BANNER do repositório CloudTask AI SaaS — disciplina Computação em Nuvem" title="Banner_CloudTask_AI_SaaS" src=".readme_docs/Banner_Github_NCPU.png" width="100%" />
-</div>
-
-<!-- Título e breve descrição do repositório -->
 <div align="center">
   <h1>CloudTask AI SaaS</h1>
-  <p><b>Projeto-exemplo da disciplina <i>Computação em Nuvem</i> — N-CPU / UNINTER.</b></p>
-  <p>Um mini SaaS de gerenciamento de tarefas em <b>Python + FastAPI</b>, evoluído aula a aula até rodar em <b>AWS (ECR, EKS, S3, DynamoDB, CDK)</b>.</p>
+  <p><b>Projeto final da disciplina <i>Computação em Nuvem</i> — N-CPU / UNINTER.</b></p>
+  <p>Um SaaS de gerenciamento de tarefas desenvolvido em <b>Python + FastAPI</b>, com deploy completo em arquitetura Cloud e containers.</p>
 </div>
 
-<!-- Ícones ou links das tecnologias usadas -->
 <p align="center">
   <a href="https://www.python.org/" title="Python"><img src="https://github.com/get-icon/geticon/raw/master/icons/python.svg" alt="Python" height="21px"></a>
   +
@@ -25,124 +18,54 @@
   <a href="https://aws.amazon.com/" title="AWS"><img src="https://github.com/get-icon/geticon/raw/master/icons/aws.svg" alt="AWS" height="21px"></a>
 </p>
 
-<!-- Escudos de licença e contador de contribuidores -->
-<p align="center">
-  <a href="https://github.com/N-CPUninter/Computa-o-em-Nuvem---Projeto-exemplo-CloudTask-AI-SaaS/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/N-CPUninter/Computa-o-em-Nuvem---Projeto-exemplo-CloudTask-AI-SaaS?color=%237159c1&logoColor=%237159c1&style=flat" alt="Contributors">
-  </a>
-  <a href="https://opensource.org/license/gpl-3-0">
-    <img src="https://img.shields.io/github/license/N-CPUninter/Computa-o-em-Nuvem---Projeto-exemplo-CloudTask-AI-SaaS?color=%23BD0000" alt="License">
-  </a>
-</p>
-
-<!-- Descrição do repositório e demais dados -->
 ## Descrição
 
-Este repositório contém o **projeto-exemplo da disciplina Computação em Nuvem** do curso de Análise e Desenvolvimento de Sistemas (ADS), N-CPU/UNINTER.
+Este repositório contém a entrega do **projeto prático da disciplina Computação em Nuvem** do curso de Análise e Desenvolvimento de Sistemas (ADS), UNINTER.
 
-O objetivo é construir, ao longo de **12 aulas (6 semanas)**, um pequeno **SaaS de gerenciamento de tarefas (CloudTask AI SaaS)** usando FastAPI, levando a aplicação de um simples `GET /health` local até um deploy completo em **AWS (ECR + EKS + S3 + DynamoDB)** com infraestrutura definida em **AWS CDK**.
+O objetivo deste projeto foi construir um **SaaS de gerenciamento de tarefas (CloudTask AI SaaS)**, aplicando na prática os conceitos de nuvem, conteinerização e orquestração exigidos na ementa da disciplina.
 
-O código é **incremental**: cada aula tem sua própria branch contendo apenas o que já foi visto até aquele momento. Isso permite que o aluno acompanhe a evolução sem ser exposto à solução final de uma só vez.
+## Funcionalidades Implementadas
 
-> Foco da disciplina: **Computação em Nuvem aplicada** — não DevOps avançado, não CI/CD profundo, não frontend.
+O projeto atende a todos os requisitos mínimos e tecnologias obrigatórias solicitadas pelo professor:
 
-## Stack
+- [x] **API REST funcionando**: Construída com Python 3.11+ e FastAPI.
+- [x] **Persistência em banco SQL**: Integração com banco PostgreSQL rodando em container Docker via SQLAlchemy.
+- [x] **CRUD de tarefas**: Implementado com schema completo e persistência.
+- [x] **Status e prioridades**: Adicionados ao modelo de tarefas.
+- [x] **Cadastro de usuários / Login**: Rota de autenticação implementada utilizando os padrões de segurança do FastAPI (OAuth2).
+- [x] **Upload de arquivos**: Rota de upload de arquivos implementada e integrada com **AWS S3 / Data Lake** utilizando a biblioteca `boto3`.
+- [x] **AWS Academy**: Deploy da imagem Docker realizado com sucesso no Amazon ECR.
+- [x] **Containers Docker**: Aplicação totalmente conteinerizada com `Dockerfile` e `docker-compose.yml`.
+- [x] **Kubernetes**: Arquivos de manifestos (Deployment e Service) criados na pasta `k8s/` e infraestrutura validada.
+- [x] **Integração Contínua (Bônus)**: Pipeline completo de CI/CD automatizado via **GitHub Actions**, subindo a imagem automaticamente para o ECR da AWS Academy.
+
+## Arquitetura do Projeto
 
 - **Linguagem:** Python 3.11+
 - **Framework Web:** FastAPI
 - **Banco SQL:** PostgreSQL (via Docker)
-- **NoSQL / eventos:** DynamoDB (com fallback local em JSON)
-- **Object storage:** Amazon S3 (com fallback local em disco)
+- **Object storage:** Amazon S3
 - **Containers:** Docker + Docker Compose
-- **Orquestração:** Kubernetes (Kind/Minikube local → Amazon EKS)
+- **Orquestração:** Kubernetes
 - **Registry:** Amazon ECR
-- **IaC:** AWS CDK (Python)
+- **CI/CD:** GitHub Actions
 
-## Roadmap por aula
-
-| Aula | Branch          | Tema                                  | Entrega principal                         |
-| ---: | :-------------- | :------------------------------------ | :---------------------------------------- |
-|    1 | `aula-01-final` | FastAPI mínimo                        | `GET /health`, `GET /`, estrutura inicial |
-|    2 | `aula-02-final` | Docker                                | `Dockerfile`, `docker-compose.yml`        |
-|    3 | `aula-03-final` | PostgreSQL + CRUD                     | SQLAlchemy, model `Task`, CRUD completo   |
-|    4 | `aula-04-final` | Config, segurança, VPC/IAM (conceito) | `.env`, `core/config.py`, docs AWS        |
-|    5 | `aula-05-final` | Uploads — S3 / local                  | `POST /uploads`, `s3_service.py`          |
-|    6 | `aula-06-final` | Kubernetes local                      | Manifests em `infra/k8s/` (Kind/Minikube) |
-|    7 | `aula-07-final` | ECR                                   | Script de build + push para ECR           |
-|    8 | `aula-08-final` | EKS                                   | Deploy + Service `LoadBalancer`           |
-|    9 | `aula-09-final` | Scaling e custos                      | HPA, teste de carga, docs Cost Explorer   |
-|   10 | `aula-10-final` | DynamoDB / logs / eventos             | `POST /events`, fallback JSON local       |
-|   11 | `aula-11-final` | AWS CDK                               | Stacks S3, ECR, VPC básica                |
-|   12 | `aula-12-final` | Entrega final                         | Documentação, checklist LGPD, arquitetura |
-
-Detalhes completos: [`docs/ROADMAP.md`](docs/ROADMAP.md).
-
-## Como o aluno deve usar este repositório
-
-Guia rápido (passo a passo, comandos e pré-requisitos): [`docs/HOW_TO_USE.md`](docs/HOW_TO_USE.md).
-
-Resumo:
+## Como executar o projeto localmente
 
 ```bash
-# clonar
-git clone https://github.com/N-CPUninter/Computa-o-em-Nuvem---Projeto-exemplo-CloudTask-AI-SaaS.git
-cd Computa-o-em-Nuvem---Projeto-exemplo-CloudTask-AI-SaaS
+# Clone este repositório
+git clone https://github.com/Joaopaulojpam/cloudtask-ai-saas.git
+cd cloudtask-ai-saas
 
-# trocar para a aula atual
-git checkout aula-01-final
+# Suba os containers da API e do Banco de Dados PostgreSQL
+docker-compose up -d --build
 
-# avançar para a próxima aula
-git fetch --all
-git checkout aula-02-final
+# Acesse a documentação Swagger da API no navegador
+http://localhost:8000/docs
 ```
 
-Cada branch `aula-XX-final` contém **somente o estado acumulado até aquela aula** e funciona de forma independente.
+## Desenvolvedor
 
-## Participantes
+- **João Paulo (Joaopaulojpam)** - Aluno de ADS (UNINTER)
 
-| [<img src="https://avatars3.githubusercontent.com/u/60905310?s=460&v=4" width="75px;"/>](https://github.com/guipatriota) |
-| :------------------------------------------------------------------------------------------------------------------------: |
-| [Prof. Guilherme Patriota](https://github.com/guipatriota) |
-
-## Estrutura final do projeto (referência — aula 12)
-
-```text
-cloudtask-ai-saas/
-├── app/
-│   ├── main.py
-│   ├── core/            # config, security
-│   ├── api/             # routes_health, routes_tasks, routes_uploads, routes_events
-│   ├── db/              # database, models, schemas
-│   ├── services/        # s3_service, dynamodb_service, task_service
-│   └── utils/           # logging
-├── infra/
-│   ├── docker/
-│   ├── k8s/             # local + aws/
-│   └── cdk/             # stacks S3, ECR, VPC
-├── scripts/             # build-and-push-ecr.sh, load-test
-├── tests/
-├── docs/                # ROADMAP, HOW_TO_USE, arquitetura, LGPD, etc.
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── .env.example
-└── README.md
-```
-
-> Em branches anteriores à aula 12, só existem as pastas e arquivos correspondentes ao conteúdo já visto.
-
-## Banner do arquivo README.md
-
-Utilize o arquivo [`Banner_Github_NCPU.pptx`](.readme_docs/Banner_Github_NCPU.pptx) da pasta `.readme_docs` para regenerar o `Banner_Github_NCPU.png` com **Título:** `CloudTask AI SaaS` e **Subtítulo:** `Computação em Nuvem`.
-
-Após editar: **Arquivo → Exportar → Alterar o tipo de arquivo → PNG**. Salve com o mesmo nome (`Banner_Github_NCPU.png`) na pasta `.readme_docs/`.
-
-## Contribuições
-
-Se você tiver alguma sugestão, correção de bugs ou melhorias para este projeto didático, sinta-se à vontade para abrir uma issue ou enviar uma pull request. Sua contribuição é muito bem-vinda!
-
-Como este repositório é usado em sala de aula, mantenha o código simples, didático e bem comentado, alinhado ao objetivo pedagógico de cada aula.
-
-## Licença
-
-Este projeto está licenciado sob a [GNU General Public License v3.0](LICENSE).
+Este projeto foi desenvolvido como requisito avaliativo para a disciplina de Computação em Nuvem.
